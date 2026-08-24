@@ -1,0 +1,560 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>La Leona — Schilderijen &amp; Atelier</title>
+<meta name="description" content="La Leona — handgemaakte schilderijen, geboren uit instinct, kleur en lef. Een warm atelier voor origineel werk.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,300;1,9..144,400;1,9..144,500&family=Mulish:wght@0,300;0,400;0,500;0,600;0,700&display=swap">
+<style>
+  :root{
+    /* ---- La Leona palet (leeuwenpoot) ---- */
+    --color-ivory:#F4E7CF;
+    --color-sand:#DFB575;
+    --color-golden-ochre:#D19E5C;
+    --color-burnt-ochre:#C48844;
+    --color-caramel:#AB7136;
+    --color-lion-brown:#885A2D;
+    --color-espresso:#5E3C1D;
+
+    /* afgeleide tinten binnen dezelfde verffamilie */
+    --paper:#F4E7CF;
+    --paper-2:#EFDFBF;          /* iets dieper warm ivoor voor afwisseling */
+    --espresso-2:#4c2f16;       /* nog dieper, voor footer-diepte */
+
+    /* semantisch */
+    --bg:var(--color-ivory);
+    --text:var(--color-espresso);
+    --muted:rgba(94,60,29,.62);
+    --muted-on-dark:rgba(244,231,207,.68);
+    --primary:var(--color-lion-brown);
+    --accent:var(--color-golden-ochre);
+    --line:rgba(94,60,29,.16);
+    --line-soft:rgba(94,60,29,.10);
+    --line-on-dark:rgba(244,231,207,.20);
+
+    --maxw:1260px;
+    --pad:clamp(24px,5vw,56px);
+    --serif:"Fraunces",Georgia,"Times New Roman",serif;
+    --sans:"Mulish",-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+    --ease:cubic-bezier(.22,.61,.36,1);
+    color-scheme:light;
+  }
+
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0;background:var(--bg);color:var(--text);
+    font-family:var(--sans);font-size:18px;line-height:1.7;font-weight:400;
+    -webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;
+    overflow-x:hidden;
+  }
+  /* extreem subtiele grain over alles — merkgevoel van verf/canvas */
+  body::after{
+    content:"";position:fixed;inset:0;z-index:9999;pointer-events:none;opacity:.04;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+  @media (prefers-reduced-motion:reduce){
+    html{scroll-behavior:auto}
+    *{animation-duration:.001ms!important;transition-duration:.001ms!important}
+  }
+  a{color:inherit;text-decoration:none}
+  img{max-width:100%;display:block}
+  ::selection{background:var(--color-sand);color:var(--color-espresso)}
+
+  .wrap{max-width:var(--maxw);margin:0 auto;padding:0 var(--pad)}
+  .pad{padding:clamp(84px,13vw,168px) 0}
+
+  /* ---------- typografie helpers ---------- */
+  .eyebrow{
+    font-family:var(--sans);font-size:.72rem;font-weight:700;
+    letter-spacing:.34em;text-transform:uppercase;color:var(--color-caramel);
+  }
+  .display{font-family:var(--serif);font-weight:300;letter-spacing:-.015em;line-height:1.02}
+  h1,h2,h3{margin:0}
+  .section-head{max-width:660px}
+  .section-head .eyebrow{display:inline-flex;align-items:center;gap:16px;margin-bottom:26px}
+  .section-head .eyebrow::before{content:"";width:38px;height:1px;background:currentColor}
+  .section-head h2{
+    font-family:var(--serif);font-weight:300;color:var(--primary);
+    font-size:clamp(2.2rem,5vw,3.6rem);line-height:1.03;letter-spacing:-.015em;
+    text-wrap:balance;
+  }
+  .section-head h2 em{font-style:italic;color:var(--color-caramel)}
+  .section-head .lead{color:var(--muted);font-size:1.1rem;margin-top:22px;max-width:52ch}
+
+  /* ---------- buttons / links ---------- */
+  .btn{
+    display:inline-flex;align-items:center;gap:12px;cursor:pointer;
+    font-family:var(--sans);font-size:.76rem;font-weight:700;
+    letter-spacing:.2em;text-transform:uppercase;
+    padding:17px 34px;border-radius:2px;border:1px solid transparent;
+    transition:background .38s var(--ease),color .38s var(--ease),border-color .38s var(--ease),transform .38s var(--ease);
+  }
+  .btn-primary{background:var(--color-espresso);color:var(--color-ivory);border-color:var(--color-espresso)}
+  .btn-primary:hover{background:var(--color-lion-brown);border-color:var(--color-lion-brown)}
+  .btn-outline{background:transparent;color:var(--color-lion-brown);border-color:rgba(136,90,45,.45)}
+  .btn-outline:hover{background:var(--color-lion-brown);color:var(--color-ivory);border-color:var(--color-lion-brown)}
+  .btn-outline.on-dark{color:var(--color-ivory);border-color:var(--line-on-dark)}
+  .btn-outline.on-dark:hover{background:var(--color-ivory);color:var(--color-espresso);border-color:var(--color-ivory)}
+
+  .cta-link{
+    display:inline-flex;align-items:center;gap:12px;
+    font-size:.78rem;font-weight:700;letter-spacing:.2em;text-transform:uppercase;
+    color:var(--color-espresso);padding-bottom:8px;position:relative;width:max-content;
+    transition:color .35s var(--ease),gap .35s var(--ease);
+  }
+  .cta-link::after{content:"";position:absolute;left:0;bottom:0;height:1px;width:100%;background:currentColor;transform-origin:left;transform:scaleX(1);transition:transform .45s var(--ease)}
+  .cta-link .arw{transition:transform .35s var(--ease)}
+  .cta-link:hover{color:var(--color-caramel);gap:16px}
+  .cta-link:hover .arw{transform:translateX(4px)}
+  .cta-link.on-dark{color:var(--color-ivory)}
+  .cta-link.on-dark:hover{color:var(--color-sand)}
+
+  /* ---------- NAV ---------- */
+  header.nav{
+    position:fixed;top:0;left:0;right:0;z-index:100;
+    display:flex;align-items:center;justify-content:space-between;
+    padding:26px var(--pad);
+    transition:background .4s var(--ease),padding .4s var(--ease),border-color .4s var(--ease);
+    border-bottom:1px solid transparent;
+  }
+  header.nav.scrolled{
+    background:rgba(244,231,207,.86);
+    backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);
+    border-bottom:1px solid var(--line-soft);padding:15px var(--pad);
+  }
+  .nav-brand{display:flex;align-items:center;gap:12px;color:var(--color-espresso)}
+  .nav-brand .mark{height:34px;display:flex;align-items:center;flex:0 0 auto}
+  .nav-brand .mark img{height:100%;width:auto;display:block}
+  .nav-brand .wordmark{
+    font-family:var(--serif);font-weight:500;font-size:1.08rem;
+    letter-spacing:.34em;text-transform:uppercase;padding-left:.34em;
+  }
+  .nav-links{display:flex;gap:38px;align-items:center}
+  .nav-links a{
+    color:var(--color-espresso);font-size:.72rem;font-weight:700;
+    letter-spacing:.22em;text-transform:uppercase;opacity:.72;
+    transition:opacity .25s,color .25s;
+  }
+  .nav-links a:hover{opacity:1;color:var(--color-caramel)}
+  .nav-links a.nav-emph{opacity:1;color:var(--color-lion-brown)}
+  .nav-toggle{display:none;background:none;border:0;cursor:pointer;padding:6px}
+  .nav-toggle span{display:block;width:26px;height:1.5px;background:var(--color-espresso);margin:6px 0;transition:transform .3s,opacity .3s}
+  @media(max-width:900px){
+    .nav-links{
+      position:fixed;inset:0 0 0 auto;width:min(80vw,340px);
+      flex-direction:column;justify-content:center;gap:30px;
+      background:var(--paper);padding:48px;
+      transform:translateX(100%);transition:transform .5s var(--ease);
+      border-left:1px solid var(--line);
+    }
+    .nav-links.open{transform:translateX(0)}
+    .nav-links a{font-size:1rem;opacity:.9}
+    .nav-toggle{display:block;z-index:110}
+  }
+
+  /* ---------- HERO ---------- */
+  .hero{
+    position:relative;min-height:100svh;display:flex;
+    align-items:center;justify-content:center;text-align:center;
+    background:var(--paper);overflow:hidden;padding:150px var(--pad) 104px;
+  }
+  .hero-inner{max-width:790px;display:flex;flex-direction:column;align-items:center}
+  .hero-logo{width:clamp(220px,32vw,346px);height:auto;margin-bottom:42px}
+  .hero-inner .eyebrow{margin-bottom:26px}
+  .hero h1{
+    font-family:var(--serif);font-weight:300;color:var(--color-espresso);
+    font-size:clamp(2rem,4.6vw,3.3rem);line-height:1.06;letter-spacing:-.015em;
+    text-wrap:balance;margin-bottom:22px;
+  }
+  .hero h1 em{font-style:italic;color:var(--color-caramel)}
+  .hero .sub{color:var(--muted);font-size:1.14rem;max-width:48ch;margin:0 auto 42px;line-height:1.62}
+  .hero-actions{display:flex;gap:32px;align-items:center;flex-wrap:wrap;justify-content:center}
+  @media(max-width:600px){.hero{padding:130px var(--pad) 76px}.hero-logo{margin-bottom:34px}}
+
+  /* ---------- ABOUT (donker manifest) ---------- */
+  .about{background:var(--color-espresso);color:var(--color-ivory)}
+  .about-grid{display:grid;grid-template-columns:.85fr 1.15fr;gap:clamp(36px,7vw,96px);align-items:center}
+  .about-media{position:relative;overflow:hidden}
+  .about-media img{width:100%;aspect-ratio:4/5;object-fit:cover;transition:transform .8s var(--ease)}
+  .about-media:hover img{transform:scale(1.02)}
+  .about-media::after{content:"";position:absolute;inset:0;border:1px solid var(--line-on-dark);pointer-events:none}
+  .about .eyebrow{color:var(--color-sand)}
+  .about h2{font-family:var(--serif);font-weight:300;font-size:clamp(2rem,4.4vw,3.3rem);line-height:1.05;letter-spacing:-.015em;color:var(--color-ivory);margin:24px 0 30px;text-wrap:balance}
+  .about h2 em{font-style:italic;color:var(--color-sand)}
+  .about p{color:var(--muted-on-dark);margin:0 0 20px;font-size:1.08rem}
+  .about .sig{font-family:var(--serif);font-style:italic;font-size:1.4rem;color:var(--color-sand);margin-top:10px}
+  @media(max-width:820px){.about-grid{grid-template-columns:1fr;gap:48px}.about-media{max-width:440px}}
+
+  /* ---------- COLLECTION (editoriaal) ---------- */
+  .collection{background:var(--paper)}
+  .coll-head{display:flex;justify-content:space-between;align-items:flex-end;gap:30px;flex-wrap:wrap;margin-bottom:clamp(56px,8vw,104px)}
+  .works{display:flex;flex-direction:column;gap:clamp(72px,11vw,150px)}
+  .work{display:grid;grid-template-columns:1.22fr 1fr;gap:clamp(32px,6vw,92px);align-items:center}
+  .work.flip .work-media{order:2}
+  .work-media{position:relative;overflow:hidden}
+  .work-media img{width:100%;aspect-ratio:3/4;object-fit:cover;transition:transform .7s var(--ease)}
+  .work:hover .work-media img{transform:scale(1.02)}
+  .work-media::after{content:"";position:absolute;inset:0;border:1px solid var(--line-soft);pointer-events:none;transition:border-color .5s var(--ease)}
+  .work:hover .work-media::after{border-color:var(--line)}
+  .work-num{font-size:.72rem;font-weight:700;letter-spacing:.3em;text-transform:uppercase;color:var(--color-caramel);margin-bottom:22px}
+  .work-meta h3{font-family:var(--serif);font-weight:300;font-size:clamp(2rem,4vw,3rem);line-height:1.04;letter-spacing:-.01em;color:var(--color-espresso)}
+  .work-meta h3 em{font-style:italic;color:var(--color-caramel)}
+  .work-spec{list-style:none;padding:0;margin:26px 0 0;border-top:1px solid var(--line);display:grid;gap:0}
+  .work-spec li{display:flex;justify-content:space-between;gap:20px;padding:13px 0;border-bottom:1px solid var(--line-soft);font-size:.92rem}
+  .work-spec .k{color:var(--muted);letter-spacing:.04em}
+  .work-spec .v{color:var(--color-espresso);font-weight:500}
+  .work-spec .v.price{font-family:var(--serif);font-size:1.05rem}
+  .work-cta{margin-top:30px}
+  @media(max-width:820px){
+    .work{grid-template-columns:1fr;gap:30px}
+    .work.flip .work-media{order:0}
+    .work-media{max-width:520px}
+  }
+
+  /* ---------- ETHOS (drie kolommen, geen cards) ---------- */
+  .ethos{background:var(--paper-2)}
+  .ethos-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(30px,5vw,70px);margin-top:clamp(48px,7vw,90px)}
+  .ethos-col{padding-top:26px;border-top:1px solid var(--line)}
+  .ethos-col .n{font-family:var(--serif);font-style:italic;font-size:1.05rem;color:var(--color-caramel);margin-bottom:20px;display:block}
+  .ethos-col h3{font-family:var(--serif);font-weight:400;font-size:1.7rem;color:var(--color-espresso);margin:0 0 12px}
+  .ethos-col p{color:var(--muted);margin:0;font-size:1rem}
+  .ethos-col:nth-child(1){border-top-color:var(--color-golden-ochre)}
+  .ethos-col:nth-child(2){border-top-color:var(--color-caramel)}
+  .ethos-col:nth-child(3){border-top-color:var(--color-lion-brown)}
+  @media(max-width:760px){.ethos-grid{grid-template-columns:1fr;gap:0}.ethos-col{margin-top:30px}}
+
+  /* ---------- ATELIER ---------- */
+  .atelier{background:var(--paper)}
+  .atelier-grid{display:grid;grid-template-columns:1fr 1fr;gap:clamp(36px,7vw,96px);align-items:center}
+  .atelier-media{position:relative;overflow:hidden}
+  .atelier-media img{width:100%;aspect-ratio:4/3;object-fit:cover;transition:transform .8s var(--ease)}
+  .atelier-media:hover img{transform:scale(1.02)}
+  .atelier-media::after{content:"";position:absolute;inset:0;border:1px solid var(--line-soft);pointer-events:none}
+  .atelier ul{list-style:none;padding:0;margin:34px 0 34px;display:flex;flex-direction:column}
+  .atelier li{padding:20px 0;border-bottom:1px solid var(--line-soft);font-size:1.06rem;color:var(--text)}
+  .atelier li:first-child{border-top:1px solid var(--line-soft)}
+  .atelier li b{font-weight:600;color:var(--color-lion-brown)}
+  @media(max-width:820px){.atelier-grid{grid-template-columns:1fr;gap:44px}.atelier-media{order:-1;max-width:440px}}
+
+  /* ---------- CONTACT ---------- */
+  .contact{background:var(--paper-2)}
+  .contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:clamp(40px,7vw,100px)}
+  .contact-info{margin-top:40px;display:flex;flex-direction:column}
+  .ci{display:flex;justify-content:space-between;gap:24px;padding:20px 0;border-bottom:1px solid var(--line-soft)}
+  .ci:first-child{border-top:1px solid var(--line)}
+  .ci .lab{font-size:.7rem;letter-spacing:.24em;text-transform:uppercase;color:var(--color-caramel);font-weight:700}
+  .ci a,.ci span{color:var(--color-espresso);font-size:1.02rem}
+  .ci a:hover{color:var(--color-caramel)}
+  form{display:flex;flex-direction:column;gap:30px;margin-top:8px}
+  .field label{display:block;font-size:.68rem;letter-spacing:.22em;text-transform:uppercase;font-weight:700;color:var(--muted);margin-bottom:10px}
+  .field input,.field textarea{
+    width:100%;background:transparent;border:0;border-bottom:1px solid var(--line);
+    color:var(--color-espresso);font-family:var(--sans);font-size:1.05rem;
+    padding:10px 2px;transition:border-color .35s var(--ease);
+  }
+  .field input::placeholder,.field textarea::placeholder{color:rgba(94,60,29,.36)}
+  .field input:focus,.field textarea:focus{outline:none;border-bottom-color:var(--color-lion-brown)}
+  .field textarea{resize:vertical;min-height:96px}
+  form .btn{align-self:flex-start;margin-top:6px}
+  .form-note{font-size:.82rem;color:var(--muted);margin:0}
+
+  /* ---------- FOOTER ---------- */
+  footer.site{background:var(--espresso-2);color:var(--color-ivory);padding:clamp(80px,11vw,130px) 0 46px;position:relative;overflow:hidden}
+  .foot-top{display:flex;justify-content:space-between;gap:40px;flex-wrap:wrap;align-items:flex-start;margin-bottom:clamp(50px,8vw,90px)}
+  .foot-tag{font-size:.72rem;letter-spacing:.32em;text-transform:uppercase;color:var(--color-sand)}
+  .foot-cols{display:flex;gap:clamp(40px,7vw,110px);flex-wrap:wrap}
+  .foot-col h4{font-size:.68rem;letter-spacing:.24em;text-transform:uppercase;color:var(--color-sand);font-weight:700;margin:0 0 18px}
+  .foot-col a,.foot-col p{display:block;color:var(--muted-on-dark);font-size:.98rem;margin:0 0 11px;transition:color .25s}
+  .foot-col a:hover{color:var(--color-ivory)}
+  .foot-word{
+    font-family:var(--serif);font-weight:300;letter-spacing:-.01em;line-height:.9;
+    font-size:clamp(3.6rem,17vw,15rem);color:var(--color-ivory);
+    margin:0;white-space:nowrap;
+  }
+  .foot-mark{display:flex;align-items:center;gap:14px;color:var(--color-sand);margin-bottom:4px}
+  .foot-mark .mark{width:34px;height:34px}
+  .foot-bottom{margin-top:clamp(40px,6vw,72px);padding-top:26px;border-top:1px solid var(--line-on-dark);display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;color:var(--muted-on-dark);font-size:.8rem}
+
+  /* ---------- zwevende contactknop (verfijnd) ---------- */
+  .wa-float{
+    position:fixed;right:26px;bottom:26px;z-index:80;
+    display:flex;align-items:center;gap:0;height:56px;padding:0 16px;border-radius:30px;
+    background:var(--color-espresso);color:var(--color-ivory);
+    overflow:hidden;max-width:56px;border:1px solid rgba(244,231,207,.14);
+    transition:max-width .45s var(--ease),background .35s var(--ease);
+  }
+  .wa-float svg{flex:0 0 auto}
+  .wa-float-label{white-space:nowrap;font-size:.72rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;padding-left:12px;opacity:0;transition:opacity .3s}
+  .wa-float:hover{max-width:340px;background:var(--color-lion-brown)}
+  .wa-float:hover .wa-float-label{opacity:1}
+  .wa-float:focus-visible{outline:2px solid var(--color-sand);outline-offset:3px}
+  @media(max-width:560px){.wa-float{right:18px;bottom:18px}}
+
+  /* ---------- reveal ---------- */
+  .reveal{opacity:0;transform:translateY(22px);transition:opacity .9s var(--ease),transform .9s var(--ease)}
+  .reveal.in{opacity:1;transform:none}
+</style>
+</head>
+<body>
+
+<!-- ============ NAV ============ -->
+<header class="nav" id="nav">
+  <a class="nav-brand" href="#top" aria-label="La Leona home">
+    <span class="mark" aria-hidden="true"><img src="images/logo-mark.png" alt=""></span>
+    <span class="wordmark">La Leona</span>
+  </a>
+  <nav class="nav-links" id="navLinks">
+    <a href="#werk">Collectie</a>
+    <a href="#atelier">Atelier</a>
+    <a href="#verhaal">Over</a>
+    <a href="#contact">Contact</a>
+    <a href="https://ezy7a0-ck.myshopify.com" target="_blank" rel="noopener" class="nav-emph">Webshop</a>
+  </nav>
+  <button class="nav-toggle" id="navToggle" aria-label="Menu" aria-expanded="false">
+    <span></span><span></span><span></span>
+  </button>
+</header>
+
+<!-- ============ HERO ============ -->
+<section class="hero" id="top">
+  <div class="hero-inner">
+    <img class="hero-logo" src="images/logo.png" alt="La Leona">
+    <span class="eyebrow">Original Paintings · Atelier</span>
+    <h1>Where instinct becomes <em>art</em>.</h1>
+    <p class="sub">Handgemaakte schilderijen — geboren uit instinct, kleur en lef. Origineel werk uit een warm atelier, voor wie kiest voor leven.</p>
+    <div class="hero-actions">
+      <a class="cta-link" href="#werk">Explore the collection <span class="arw" aria-hidden="true">→</span></a>
+      <a class="cta-link" href="#verhaal" style="color:var(--muted)">The story</a>
+    </div>
+  </div>
+</section>
+
+<!-- ============ ABOUT / MANIFEST (donker) ============ -->
+<section class="about pad" id="verhaal">
+  <div class="wrap about-grid">
+    <div class="about-media reveal">
+      <img src="images/story.jpg" alt="La Leona — een vrouw in een blauwe jurk in een zonnige mediterrane binnenplaats">
+    </div>
+    <div class="about-copy reveal">
+      <span class="eyebrow">About La Leona</span>
+      <h2>La Leona betekent <em>de leeuwin</em>.</h2>
+      <p>Ze staat voor kracht én zachtheid, en voor de moed om voor jezelf te kiezen. Na een lange omweg koos ik opnieuw — voor kleur, voor vrijheid, voor het leven zelf.</p>
+      <p>Schilderen werd mijn manier om weer helemaal aanwezig te zijn: verf op doek, handen vol energie, geen plan behalve voelen wat er wil ontstaan. Elk werk is een stukje van die keuze — niet perfect, wél echt.</p>
+      <p class="sig">— La Leona</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ COLLECTION ============ -->
+<section class="collection pad" id="werk">
+  <div class="wrap">
+    <div class="coll-head">
+      <div class="section-head">
+        <span class="eyebrow">Available Works</span>
+        <h2>De <em>collectie</em></h2>
+      </div>
+      <a class="cta-link" href="https://ezy7a0-ck.myshopify.com" target="_blank" rel="noopener">Bekijk in de webshop <span class="arw" aria-hidden="true">→</span></a>
+    </div>
+
+    <div class="works">
+      <article class="work reveal">
+        <div class="work-media"><img src="images/renacer.jpg" alt="Renacer — schilderij van een engelfiguur met vleugels"></div>
+        <div class="work-meta">
+          <div class="work-num">Nº 01 — Origineel</div>
+          <h3>Renacer</h3>
+          <ul class="work-spec">
+            <li><span class="k">Thema</span><span class="v">Herboren</span></li>
+            <li><span class="k">Materiaal</span><span class="v">Acryl op doek</span></li>
+            <li><span class="k">Uniek werk</span><span class="v price">€ 100</span></li>
+          </ul>
+          <div class="work-cta"><a class="cta-link" href="https://ezy7a0-ck.myshopify.com" target="_blank" rel="noopener">Naar de webshop <span class="arw" aria-hidden="true">→</span></a></div>
+        </div>
+      </article>
+
+      <article class="work flip reveal">
+        <div class="work-media"><img src="images/la-dama.jpg" alt="La Dama — schilderij van een vrouw met rode hoed"></div>
+        <div class="work-meta">
+          <div class="work-num">Nº 02 — Origineel</div>
+          <h3>La Dama</h3>
+          <ul class="work-spec">
+            <li><span class="k">Thema</span><span class="v">De leeuwin in rust</span></li>
+            <li><span class="k">Materiaal</span><span class="v">Acryl op doek</span></li>
+            <li><span class="k">Uniek werk</span><span class="v price">€ 100</span></li>
+          </ul>
+          <div class="work-cta"><a class="cta-link" href="https://ezy7a0-ck.myshopify.com" target="_blank" rel="noopener">Naar de webshop <span class="arw" aria-hidden="true">→</span></a></div>
+        </div>
+      </article>
+
+      <article class="work reveal">
+        <div class="work-media"><img src="images/luz-interior.jpg" alt="Luz Interior — schilderij van een mediterende figuur in gouden licht"></div>
+        <div class="work-meta">
+          <div class="work-num">Nº 03 — Origineel</div>
+          <h3>Luz Interior</h3>
+          <ul class="work-spec">
+            <li><span class="k">Thema</span><span class="v">Innerlijk licht</span></li>
+            <li><span class="k">Materiaal</span><span class="v">Acryl op doek</span></li>
+            <li><span class="k">Uniek werk</span><span class="v price">€ 100</span></li>
+          </ul>
+          <div class="work-cta"><a class="cta-link" href="https://ezy7a0-ck.myshopify.com" target="_blank" rel="noopener">Naar de webshop <span class="arw" aria-hidden="true">→</span></a></div>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ============ ETHOS ============ -->
+<section class="ethos pad">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="eyebrow">The Ethos</span>
+      <h2>Leven, kunst &amp; <em>vrijheid</em></h2>
+    </div>
+    <div class="ethos-grid">
+      <div class="ethos-col reveal">
+        <span class="n">i.</span>
+        <h3>Leven</h3>
+        <p>Volop kiezen voor het nu. Verf die beweegt, kleuren die ademen — werk dat je eraan herinnert dat je er mag zijn.</p>
+      </div>
+      <div class="ethos-col reveal">
+        <span class="n">ii.</span>
+        <h3>Kunst</h3>
+        <p>Rauw, eerlijk en met de hand gemaakt. Geen twee doeken zijn hetzelfde, en dat is precies de bedoeling.</p>
+      </div>
+      <div class="ethos-col reveal">
+        <span class="n">iii.</span>
+        <h3>Vrijheid</h3>
+        <p>Voor jezelf opkomen en je eigen weg kleuren. Een leeuwin vraagt geen toestemming — ze leeft.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ ATELIER ============ -->
+<section class="atelier pad" id="atelier">
+  <div class="wrap atelier-grid">
+    <div class="atelier-media reveal"><img src="images/atelier.jpg" alt="Het atelier van La Leona — een zolderruimte met bakstenen muur, werktafel, verf en doeken"></div>
+    <div class="atelier-copy reveal">
+      <div class="section-head">
+        <span class="eyebrow">The Atelier</span>
+        <h2>Meer dan <em>kunst</em></h2>
+        <p class="lead">Alles in het atelier draait om energie, herstel en weer voelen dat je leeft.</p>
+      </div>
+      <ul>
+        <li><b>Originele schilderijen</b> — één van één, voor thuis of als cadeau met betekenis.</li>
+        <li><b>Werk op maat</b> — een doek dat past bij jouw ruimte, kleur en verhaal.</li>
+        <li><b>Reiki &amp; rust</b> — sessies rond herstel, balans en nieuwe energie.</li>
+      </ul>
+      <a class="btn btn-outline" href="#contact">Neem contact op</a>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CONTACT ============ -->
+<section class="contact pad" id="contact">
+  <div class="wrap contact-grid">
+    <div class="reveal">
+      <div class="section-head">
+        <span class="eyebrow">Get in touch</span>
+        <h2>Laten we <em>kennismaken</em></h2>
+        <p class="lead">Interesse in een schilderij, een werk op maat of gewoon een goed gesprek? Ik reageer graag persoonlijk.</p>
+      </div>
+      <div class="contact-info">
+        <div class="ci"><span class="lab">WhatsApp</span><a href="https://wa.me/31628858894" target="_blank" rel="noopener">+31 6 28858894</a></div>
+        <div class="ci"><span class="lab">E-mail</span><a href="mailto:info@laleona.nl">info@laleona.nl</a></div>
+        <div class="ci"><span class="lab">Instagram</span><a href="https://instagram.com/laleona" target="_blank" rel="noopener">@laleona</a></div>
+        <div class="ci"><span class="lab">Atelier</span><span>Nederland — op afspraak</span></div>
+      </div>
+    </div>
+    <form class="reveal" name="contact" method="POST" data-netlify="true" netlify-honeypot="bot-field" onsubmit="return handleSubmit(event)">
+      <input type="hidden" name="form-name" value="contact">
+      <p hidden><label>Laat leeg: <input name="bot-field"></label></p>
+      <div class="field"><label for="naam">Naam</label><input id="naam" name="naam" type="text" required placeholder="Je naam"></div>
+      <div class="field"><label for="email">E-mail</label><input id="email" name="email" type="email" required placeholder="jij@voorbeeld.nl"></div>
+      <div class="field"><label for="bericht">Bericht</label><textarea id="bericht" name="bericht" required placeholder="Waar kan ik je mee blij maken?"></textarea></div>
+      <button class="btn btn-primary" type="submit">Verstuur bericht</button>
+      <p class="form-note">Of app direct via <a href="https://wa.me/31628858894" target="_blank" rel="noopener" style="color:var(--color-lion-brown);font-weight:600">WhatsApp</a>.</p>
+    </form>
+  </div>
+</section>
+
+<!-- ============ FOOTER ============ -->
+<footer class="site">
+  <div class="wrap">
+    <div class="foot-top">
+      <div>
+        <div class="foot-mark">
+          <img src="images/logo-mark.png" alt="La Leona" style="height:52px;width:auto;display:block">
+        </div>
+        <div class="foot-tag">Art · Instinct · Texture</div>
+      </div>
+      <div class="foot-cols">
+        <div class="foot-col">
+          <h4>Ontdek</h4>
+          <a href="https://ezy7a0-ck.myshopify.com" target="_blank" rel="noopener">Webshop</a>
+          <a href="#werk">Collectie</a>
+          <a href="#atelier">Atelier</a>
+          <a href="#verhaal">Over</a>
+        </div>
+        <div class="foot-col">
+          <h4>Contact</h4>
+          <a href="https://wa.me/31628858894" target="_blank" rel="noopener">WhatsApp</a>
+          <a href="mailto:info@laleona.nl">info@laleona.nl</a>
+          <a href="https://instagram.com/laleona" target="_blank" rel="noopener">Instagram</a>
+        </div>
+        <div class="foot-col">
+          <h4>Praktisch</h4>
+          <p>Verzending in overleg</p>
+          <p>Op afspraak welkom</p>
+          <p>Werk op maat mogelijk</p>
+        </div>
+      </div>
+    </div>
+    <h2 class="foot-word">La Leona</h2>
+    <div class="foot-bottom">
+      <span>© <span id="yr"></span> La Leona — Handgemaakte schilderijen</span>
+      <span>Gemaakt met verf, lef &amp; liefde</span>
+    </div>
+  </div>
+</footer>
+
+<!-- zwevende contactknop -->
+<a class="wa-float" href="https://wa.me/31628858894?text=Hoi%20La%20Leona!%20Ik%20heb%20een%20vraag%20over%20je%20schilderijen." target="_blank" rel="noopener" aria-label="Stuur een WhatsApp-bericht naar La Leona">
+  <svg viewBox="0 0 32 32" width="26" height="26" aria-hidden="true"><path fill="currentColor" d="M16 3C9.4 3 4 8.4 4 15c0 2.1.6 4.2 1.6 6L4 29l8.2-1.6c1.7.9 3.7 1.4 5.8 1.4 6.6 0 12-5.4 12-12S22.6 3 16 3zm0 21.8c-1.8 0-3.6-.5-5.1-1.4l-.4-.2-4.9.9.9-4.7-.2-.4C5.4 18 5 16.5 5 15 5 9.5 9.9 5 16 5s11 4.5 11 10-4.9 9.8-11 9.8zm5.5-7.4c-.3-.2-1.8-.9-2.1-1-.3-.1-.5-.2-.7.2s-.8 1-1 1.2c-.2.2-.4.2-.7.1-1.8-.9-3-1.6-4.2-3.6-.3-.5.3-.5.9-1.6.1-.2 0-.4 0-.6s-.7-1.7-1-2.3c-.3-.6-.5-.5-.7-.5h-.6c-.2 0-.6.1-.9.4-.3.4-1.2 1.2-1.2 2.8s1.2 3.3 1.4 3.5c.2.2 2.4 3.7 5.9 5.1 2.2.9 3 1 4.1.9.7-.1 1.8-.7 2.1-1.5.3-.7.3-1.4.2-1.5-.1-.2-.3-.3-.6-.4z"/></svg>
+  <span class="wa-float-label">App mij persoonlijk je vraag!</span>
+</a>
+
+<script>
+  document.getElementById('yr').textContent = new Date().getFullYear();
+
+  const nav = document.getElementById('nav');
+  addEventListener('scroll', () => nav.classList.toggle('scrolled', scrollY > 40), {passive:true});
+
+  const toggle = document.getElementById('navToggle'), links = document.getElementById('navLinks');
+  toggle.addEventListener('click', () => {
+    const open = links.classList.toggle('open');
+    toggle.setAttribute('aria-expanded', open);
+  });
+  links.querySelectorAll('a').forEach(a => a.addEventListener('click', () => links.classList.remove('open')));
+
+  const io = new IntersectionObserver((es) => {
+    es.forEach(e => { if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); } });
+  }, {threshold:.12});
+  document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+
+  function handleSubmit(e){
+    const h = location.hostname;
+    if(h==='localhost' || location.protocol==='file:' || h.endsWith('claude.ai') || h.includes('artifact') || h.includes('localhost')){
+      e.preventDefault();
+      const f = e.target;
+      f.innerHTML = '<div style="padding:30px 0"><div class="eyebrow" style="color:var(--color-caramel);margin-bottom:16px">Verstuurd</div><p style="font-family:var(--serif);font-size:1.6rem;color:var(--color-espresso);margin:0;font-weight:300">Dank je wel — je bericht is onderweg. Ik reageer snel!</p></div>';
+      return false;
+    }
+    return true;
+  }
+</script>
+</body>
+</html>
